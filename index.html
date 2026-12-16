@@ -1,0 +1,464 @@
+<title>Androplay Studio</title>
+<meta name="claude:search" content="Situs pribadi dan studio untuk Androplay Studio, studio desain board game naratif dari Indonesia. Berisi tentang studio, layanan, portofolio board game, CV perancangnya, dan kontak. Tampilan cerah dengan warna kuning, koral, dan indigo, logo kubus isometrik, serta font geometris. Mirip portofolio desainer atau company profile.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky pill nav, then full-width color bands (cream, yellow, indigo, coral) with rounded blocks inside, like the brand guideline pages */
+:root {
+  --bg: #fdf1c6;
+  --fg: #242249;
+  --muted: #4d4a7a;
+  --surface: #fae9b0;
+  --line: #e6cf86;
+  --coral: #ef6958;
+  --yellow: #f6b93b;
+  --indigo: #242249;
+  --cream: #fae9b0;
+  --on-coral: #242249;
+  --on-yellow: #242249;
+  --on-indigo: #fae9b0;
+  --font-display: "Jost", "Futura", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1b22; --fg: #fae9b0; --muted: #cdbf93; --surface: #2a2733; --line: #3d3947;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1b22; --fg: #fae9b0; --muted: #cdbf93; --surface: #2a2733; --line: #3d3947;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { scroll-margin-top: 76px; }
+.band { padding-block: 72px; }
+.band-yellow { background: var(--yellow); color: var(--on-yellow); }
+.band-indigo { background: var(--indigo); color: var(--on-indigo); }
+.band-coral { background: var(--coral); color: var(--on-coral); }
+
+.eyebrow {
+  font-family: var(--font-display); font-weight: 600; font-size: 0.85rem;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;
+}
+.h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; margin-bottom: 16px; }
+.lead { font-size: 1.1rem; max-width: 60ch; }
+
+/* header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 2px solid var(--fg);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.02em; white-space: nowrap; }
+.brand img { width: 38px; height: auto; flex: none; display: block; }
+.brand small { font-weight: 400; font-size: 0.8rem; display: block; margin-top: -4px; letter-spacing: 0; }
+nav { min-width: 0; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+nav ul::-webkit-scrollbar { display: none; }
+nav a {
+  display: block; padding: 8px 16px; border-radius: 999px; text-decoration: none;
+  font-family: var(--font-display); font-weight: 500; white-space: nowrap;
+}
+nav a:hover { background: var(--yellow); color: var(--indigo); }
+nav a.pill { background: var(--coral); color: var(--indigo); font-weight: 600; }
+nav a.pill:hover { background: var(--yellow); }
+
+/* hero */
+.hero { padding-block: 56px 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+.hero h1 {
+  font-size: clamp(3rem, 9vw, 6.2rem); font-weight: 700; letter-spacing: 0.01em;
+  color: var(--yellow); -webkit-text-stroke: 3px var(--indigo); paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--coral); margin-bottom: 20px;
+}
+:root[data-theme="dark"] .hero h1 { -webkit-text-stroke-color: #0f0e14; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 { -webkit-text-stroke-color: #0f0e14; } }
+.hero .lead { margin-bottom: 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
+  padding: 13px 26px; border-radius: 999px; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--indigo); transition: transform .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-coral { background: var(--coral); color: var(--indigo); }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+.logo-stage { background: var(--cream); border-radius: var(--radius); padding: 40px 32px; display: grid; place-items: center; }
+.logo-stage img { width: 100%; max-width: 440px; height: auto; display: block; }
+.pattern { border-radius: var(--radius); margin-top: 40px; width: 100%; height: 150px; object-fit: cover; display: block; }
+
+/* tentang */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.about-grid p + p { margin-top: 14px; }
+.traits { display: grid; gap: 14px; }
+.trait { background: var(--cream); border-radius: 22px; padding: 18px 22px; }
+.trait h3 { font-size: 1.6rem; font-weight: 700; }
+.trait p { font-size: 0.98rem; }
+.aud { margin-top: 20px; font-weight: 500; }
+
+/* layanan */
+.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.offer { border-radius: var(--radius); padding: 28px; min-width: 0; }
+.offer h3 { font-size: 1.55rem; font-weight: 600; margin-bottom: 8px; }
+.offer.c1 { background: var(--coral); color: var(--indigo); }
+.offer.c2 { background: var(--indigo); color: var(--on-indigo); }
+.offer.c3 { background: var(--yellow); color: var(--indigo); }
+.offer.c4 { background: var(--surface); color: var(--fg); border: 2px solid var(--fg); }
+.flow { margin-top: 44px; }
+.flow h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 16px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 4px solid var(--coral); padding-top: 12px; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+.steps li::before { content: counter(s); display: block; font-weight: 700; font-size: 2rem; color: var(--coral); }
+.steps li span { display: block; font-family: var(--font-body); font-size: 0.92rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+/* portofolio */
+.works { display: grid; gap: 28px; margin-top: 36px; }
+.work { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+.work:nth-child(even) .work-img { order: 2; }
+.work-img { background: var(--coral); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.work-img img { display: block; width: 100%; height: auto; }
+.work-body { min-width: 0; }
+.work h3 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 600; color: var(--yellow); margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tag { background: var(--coral); color: var(--indigo); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; }
+.brandwork { margin-top: 56px; }
+.brandwork h3 { font-size: 1.7rem; font-weight: 600; color: var(--yellow); margin-bottom: 8px; }
+.mock-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; margin-top: 24px; align-items: start; }
+.mock-grid img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.mock-small { display: grid; gap: 18px; min-width: 0; }
+
+/* cv */
+.cv-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; margin-bottom: 36px; }
+.cv-head img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+.cv-head h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; color: var(--yellow); -webkit-text-stroke: 2px var(--indigo); paint-order: stroke fill; }
+.cv-head .role { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 10px; }
+.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cv-card { background: var(--surface); border: 2px solid var(--fg); border-radius: var(--radius); padding: 26px; min-width: 0; }
+.cv-card.wide { grid-column: 1 / -1; }
+.cv-card h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 14px; }
+.entry { padding-block: 10px; border-top: 1px dashed var(--line); }
+.entry:first-of-type { border-top: 0; padding-top: 0; }
+.entry b { display: block; font-weight: 600; }
+.entry span { color: var(--muted); font-size: 0.95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--bg); border: 2px solid var(--fg); border-radius: 999px; padding: 4px 14px; font-size: 0.92rem; }
+.cv-card h4 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 18px 0 10px; color: var(--muted); }
+.cv-card h4:first-of-type { margin-top: 0; }
+.awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.awards li { display: flex; gap: 12px; align-items: baseline; }
+.awards li::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--yellow); border: 2px solid var(--fg); transform: rotate(45deg); translate: 0 1px; }
+
+/* kontak */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.c-card { background: var(--cream); color: var(--indigo); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.c-card .k { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; }
+.c-card .v { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; overflow-wrap: anywhere; user-select: all; }
+.c-card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.mini { font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--indigo); background: var(--yellow); color: var(--indigo); cursor: pointer; text-decoration: none; }
+.mini:hover { background: var(--coral); }
+.status { min-height: 1.4em; margin-top: 16px; font-weight: 500; }
+
+footer { padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 0.92rem; }
+footer em { font-family: var(--font-display); }
+
+@media (max-width: 860px) {
+  .hero-grid, .about-grid, .work, .mock-grid, .cv-head { grid-template-columns: minmax(0, 1fr); }
+  .work:nth-child(even) .work-img { order: 0; }
+  .offer-grid, .cv-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-head img { max-width: 200px; }
+  .bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .band { padding-block: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#atas" aria-label="Androplay Studio, ke atas">
+      <img src="img/logo-cube.png" alt="Logo Androplay" width="420" height="474">
+      <span>Androplay<small>Studio</small></span>
+    </a>
+    <nav aria-label="Menu utama">
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a class="pill" href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Studio desain board game</p>
+          <h1>Play with emotion</h1>
+          <p class="lead">Androplay Studio menciptakan board game lokal yang kaya akan cerita dan emosi. Dirancang dengan detail yang menyesuaikan karakter pemainnya, sehingga seru di atas meja dan meninggalkan kesan mendalam setelah selesai dimainkan.</p>
+          <div class="cta">
+            <a class="btn btn-coral" href="#portofolio">Lihat portofolio</a>
+            <a class="btn btn-ghost" href="#kontak">Ajak kerja sama</a>
+          </div>
+        </div>
+        <div class="logo-stage">
+          <img src="img/logo-full.png" alt="Logo Androplay Studio" width="1400" height="309">
+        </div>
+      </div>
+      <img class="pattern" src="img/pola.jpg" alt="Pola kubus Androplay berwarna kuning, koral, dan indigo" width="1000" height="469">
+    </div>
+  </section>
+
+  <section id="tentang" class="band band-yellow">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Tentang Androplay</p>
+        <h2 class="h2">Main bukan sekadar selesai, tapi terasa.</h2>
+        <p>Androplay berangkat dari keyakinan bahwa dalam bermain board game harus muncul rasa emosi. Dari rasa yang ingin dihadirkan, lahir keputusan desain mekanik yang memicu senang, sedih, takut, jijik, atau marah, komponen yang bermakna saat disentuh, dan interaksi di meja yang menjadi panggung drama antar pemain.</p>
+        <p>Studio ini dibangun oleh perancang berlatar desain produk, dengan pengalaman woodworking, pemodelan 3D, kriya, dan board game edukatif. Ke depan, Androplay ingin menghadirkan karya satir dan politis yang membungkus keresahan zaman menjadi permainan yang relevan dan menghibur.</p>
+        <p class="aud">Untuk pecinta board game dan pop culture usia 18–35 tahun yang peduli pada detail, material, dan cerita di balik produk.</p>
+      </div>
+      <div class="traits">
+        <div class="trait"><h3>Playful</h3><p>Serius bikin, santai dinikmati. Jenaka, santai, tidak kaku.</p></div>
+        <div class="trait"><h3>Strategic</h3><p>Berpikir dulu, baru merancang. Rapi, terstruktur, diperhitungkan.</p></div>
+        <div class="trait"><h3>Detail</h3><p>Rapi sampai ke hal terkecil. Cermat, teliti, peka.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="band">
+    <div class="wrap">
+      <p class="eyebrow">Yang ditawarkan</p>
+      <h2 class="h2">Board game dengan cerita, mekanik, dan material yang dipikirkan.</h2>
+      <p class="lead">Androplay membuat board game sendiri dan merancang permainan dari awal sampai bisa dimainkan.</p>
+      <div class="offer-grid">
+        <article class="offer c1">
+          <h3>Board game naratif lokal</h3>
+          <p>Permainan dengan tema dan humor yang dekat dengan kehidupan pemain di Indonesia, dibuat supaya setiap putaran memicu emosi dan cerita.</p>
+        </article>
+        <article class="offer c2">
+          <h3>Board game edukatif</h3>
+          <p>Permainan yang membuat materi belajar terasa seperti bermain, misalnya Sinergi Kota dan Kabupaten untuk anak usia 8–10 tahun.</p>
+        </article>
+        <article class="offer c3">
+          <h3>Board game satir dan politik</h3>
+          <p>Karya yang membungkus keresahan zaman menjadi permainan, seperti The Holy Chair War dan The Political Race.</p>
+        </article>
+        <article class="offer c4">
+          <h3>Perancangan game</h3>
+          <p>Mekanik dan keseimbangan permainan, visual komponen, prototipe, playtesting, sampai rulebook yang mudah dipahami.</p>
+        </article>
+      </div>
+      <div class="flow">
+        <h3>Cara Androplay merancang</h3>
+        <ol class="steps">
+          <li>Konsep<span>Rasa yang ingin dihadirkan dan mekanik pemicunya.</span></li>
+          <li>Prototipe<span>Dipotong, digambar, dan dirakit sendiri.</span></li>
+          <li>Playtesting<span>Dicoba pemain untuk menyeimbangkan permainan.</span></li>
+          <li>Rulebook<span>Aturan yang ringkas dan mudah diikuti.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="portofolio" class="band band-indigo">
+    <div class="wrap">
+      <p class="eyebrow">Portofolio</p>
+      <h2 class="h2">Tiga board game, tiga cara bermain dengan emosi.</h2>
+      <div class="works">
+        <article class="work">
+          <div class="work-img"><img src="img/sinergi.jpg" alt="Papan dan kartu Tantangan, Sumber Daya, dan Layanan dari game Sinergi Kota dan Kabupaten" width="1000" height="746" loading="lazy"></div>
+          <div class="work-body">
+            <div class="tags"><span class="tag">Edukatif</span><span class="tag">Usia 8–10</span></div>
+            <h3>Sinergi Kota dan Kabupaten</h3>
+            <p>Board game untuk anak usia 8–10 tahun yang mengenalkan beragam persoalan di kota dan kabupaten dengan cara yang lebih seru dan menarik. Pemain memakai kartu Tantangan, Sumber Daya, dan Layanan di atas papan kota dan kabupaten.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-img"><img src="img/holy.jpg" alt="Papan partai, kartu, dan dadu dari game The Holy Chair War" width="1000" height="750" loading="lazy"></div>
+          <div class="work-body">
+            <div class="tags"><span class="tag">Satir</span><span class="tag">Literasi politik</span></div>
+            <h3>The Holy Chair War</h3>
+            <p>Bagaimana board game fisik bisa melatih pemain mengenali strategi citra, aset, dan koalisi sebagai bentuk pertahanan nonmiliter, yaitu ketahanan literasi politik untuk masa depan Indonesia? Dalam perebutan kursi tertinggi ini, naikkan citramu, kumpulkan aset, dan bentuk koalisi sebelum lawan menjatuhkanmu.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-img"><img src="img/race.jpg" alt="Papan balap, kartu karakter, dan pion dari game The Political Race" width="1000" height="708" loading="lazy"></div>
+          <div class="work-body">
+            <div class="tags"><span class="tag">Satir</span><span class="tag">2–6 pemain</span><span class="tag">16+</span></div>
+            <h3>The Political Race</h3>
+            <p>Game balap satir. Tiap pemain memilih pejabat karikatur dengan kekuatan unik, seperti menyuap, menjebak rival, atau "mengamankan" lawan ke penjara, lalu melempar dadu dan berlomba mendarat tepat di garis finis. Melewati finis membuatmu mundur sebesar kelebihannya. Terinspirasi Ular Tangga dan Magical Athlete, dengan sindiran soal suap, manipulasi media, dan penyalahgunaan kekuasaan.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="brandwork">
+        <h3>Identitas visual Androplay</h3>
+        <p>Logo, pola, dan penerapannya dirancang sendiri: dari kemasan game, buku, sampai kartu nama dan merchandise.</p>
+        <div class="mock-grid">
+          <img src="img/mockup.jpg" alt="Mockup stiker, mug, tote bag, pin, dan kaos dengan logo Androplay" width="1000" height="1061" loading="lazy">
+          <div class="mock-small">
+            <img src="img/box.jpg" alt="Mockup kotak game The Holy Chair War" width="500" height="464" loading="lazy">
+            <img src="img/buku.jpg" alt="Mockup buku dengan pola Androplay" width="500" height="464" loading="lazy">
+            <img src="img/kartu.jpg" alt="Mockup kartu nama Androplay" width="500" height="465" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv" class="band">
+    <div class="wrap">
+      <div class="cv-head">
+        <img src="img/foto.jpg" alt="Andromeda MR memegang board game Pandemic" width="640" height="930">
+        <div>
+          <p class="eyebrow">Curriculum vitae</p>
+          <h2>Andromeda MR</h2>
+          <p class="role">Board game designer</p>
+          <p class="lead">Mahasiswa Desain Produk Industri di Universitas Pendidikan Indonesia. Fokus pada pengembangan mekanik permainan, keseimbangan permainan, dan visual komponen. Berpengalaman merancang game dari konsep awal, prototipe, playtesting, sampai penulisan rulebook yang mudah dipahami.</p>
+        </div>
+      </div>
+      <div class="cv-grid">
+        <div class="cv-card">
+          <h3>Pendidikan</h3>
+          <div class="entry"><b>Universitas Pendidikan Indonesia</b><span>Desain Produk Industri · 2024 – sekarang</span></div>
+          <div class="entry"><b>SMAN 1 Margahayu</b><span>2021 – 2024</span></div>
+        </div>
+        <div class="cv-card">
+          <h3>Prestasi</h3>
+          <ul class="awards">
+            <li>Finalis INDEX ITB 2026 Furniture Competition</li>
+            <li>Finalis Rebench Competition Surabaya 2026 (top 10)</li>
+            <li>Finalis NEXPRO Master 2026, kategori S1 Permainan (top 10)</li>
+          </ul>
+        </div>
+        <div class="cv-card">
+          <h3>Pengalaman</h3>
+          <div class="entry"><b>PREDICTIVE Exhibition Vol. 2</b><span>Divisi acara · 2025</span></div>
+          <div class="entry"><b>Booster Soapbox Car LKPS</b><span>Volunteer · 2025 · Proyek tim, kompetisi LKPS Sabuga</span></div>
+          <div class="entry"><b>DPM IDENTIC</b><span>Anggota Komisi 1 · 2025</span></div>
+          <div class="entry"><b>DPM REMA</b><span>Ketua Komisi 4 · sekarang</span></div>
+        </div>
+        <div class="cv-card">
+          <h3>Keterampilan</h3>
+          <h4>Perangkat lunak</h4>
+          <div class="chips">
+            <span class="chip">Rhinoceros 3D (dasar–menengah, drafting)</span>
+            <span class="chip">Adobe Photoshop</span>
+            <span class="chip">Ibispaint</span>
+            <span class="chip">Adobe Illustrator</span>
+          </div>
+          <h4>Desain</h4>
+          <div class="chips">
+            <span class="chip">Ideasi dan sketsa konsep</span>
+            <span class="chip">Visualisasi produk</span>
+            <span class="chip">Problem solving</span>
+            <span class="chip">User-centered design</span>
+            <span class="chip">Ergonomi dasar</span>
+            <span class="chip">Mockup dan prototyping</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="band band-coral">
+    <div class="wrap">
+      <p class="eyebrow">Kontak</p>
+      <h2 class="h2">Punya ide permainan? Ayo ngobrol.</h2>
+      <p class="lead">Hubungi Androplay Studio untuk kerja sama, kolaborasi, atau sekadar bertukar ide board game.</p>
+      <div class="contact-grid">
+        <div class="c-card">
+          <span class="k">WhatsApp / telepon</span>
+          <span class="v" id="tel">0895351652211</span>
+          <div class="row">
+            <a class="mini" href="https://wa.me/62895351652211" target="_blank" rel="noopener">Chat WhatsApp</a>
+            <button class="mini" type="button" data-copy="0895351652211">Salin nomor</button>
+          </div>
+        </div>
+        <div class="c-card">
+          <span class="k">Instagram</span>
+          <span class="v">@Andromedamr_</span>
+          <div class="row">
+            <a class="mini" href="https://www.instagram.com/andromedamr_/" target="_blank" rel="noopener">Buka Instagram</a>
+            <button class="mini" type="button" data-copy="Andromedamr_">Salin nama</button>
+          </div>
+        </div>
+        <div class="c-card">
+          <span class="k">Behance</span>
+          <span class="v">behance.net/andromedamr</span>
+          <div class="row">
+            <a class="mini" href="https://www.behance.net/andromedamr" target="_blank" rel="noopener">Buka Behance</a>
+            <button class="mini" type="button" data-copy="https://www.behance.net/andromedamr">Salin tautan</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="band-indigo">
+  <div class="wrap">
+    <span>© 2026 Androplay Studio</span>
+    <em>Play with emotion</em>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var status = document.getElementById('status');
+  function say(t) { status.textContent = t; setTimeout(function () { if (status.textContent === t) status.textContent = ''; }, 2500); }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var done = function () { say('Tersalin: ' + text); };
+      var fail = function () { say(fallback(text) ? 'Tersalin: ' + text : 'Salin manual: ' + text); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else { fail(); }
+    });
+  });
+})();
+</script>
